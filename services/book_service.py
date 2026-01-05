@@ -23,3 +23,6 @@ class BookService:
 
     def update_book(self, book_id, data):
         return self.repository.update(book_id, data)
+
+    def delete_book(self, book_id):
+        return self.repository.delete(book_id)

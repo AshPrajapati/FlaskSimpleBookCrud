@@ -36,3 +36,10 @@ def update_book(book_id):
     if not book:
         return jsonify({"error": "Book not found"}), 404
     return jsonify(book), 200
+
+@book_router.route("/books/<int:book_id>", methods=["DELETE"])
+def delete_book(book_id):
+    deleted = service.delete_book(book_id)
+    if not deleted:
+        return jsonify({"error": "Book not found"}), 404
+    return jsonify({"message": "Book deleted"}), 200

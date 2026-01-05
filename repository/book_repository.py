@@ -26,3 +26,11 @@ class BookRepository:
         book["title"] = data.get("title", book["title"])
         book["author"] = data.get("author", book["author"])
         return book
+
+    def delete(self, book_id):
+        book = self.find_by_id(book_id)
+        if not book:
+            return False
+
+        self.books.remove(book)
+        return True
