@@ -20,3 +20,6 @@ class BookService:
 
     def get_book_by_id(self, book_id):
         return self.repository.find_by_id(book_id)
+
+    def update_book(self, book_id, data):
+        return self.repository.update(book_id, data)

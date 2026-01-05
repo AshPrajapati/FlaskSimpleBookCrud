@@ -17,3 +17,12 @@ class BookRepository:
             if book["id"] == book_id:
                 return book
         return None
+
+    def update(self, book_id, data):
+        book = self.find_by_id(book_id)
+        if not book:
+            return None
+
+        book["title"] = data.get("title", book["title"])
+        book["author"] = data.get("author", book["author"])
+        return book

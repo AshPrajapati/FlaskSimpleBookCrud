@@ -28,3 +28,11 @@ def get_book(book_id):
     if not book:
         return jsonify({"error": "Book not found"}), 404
     return jsonify(book), 200
+
+@book_router.route("/books/<int:book_id>", methods=["PUT"])
+def update_book(book_id):
+    data = request.json
+    book = service.update_book(book_id, data)
+    if not book:
+        return jsonify({"error": "Book not found"}), 404
+    return jsonify(book), 200
