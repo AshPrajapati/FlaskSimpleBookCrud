@@ -18,3 +18,5 @@ class BookService:
     def get_all_books(self):
         return self.repository.find_all()
 
+    def get_book_by_id(self, book_id):
+        return self.repository.find_by_id(book_id)

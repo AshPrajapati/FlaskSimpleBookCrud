@@ -11,3 +11,9 @@ class BookRepository:
 
     def find_all(self):
         return self.books
+
+    def find_by_id(self, book_id):
+        for book in self.books:
+            if book["id"] == book_id:
+                return book
+        return None

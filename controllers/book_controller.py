@@ -20,5 +20,11 @@ def create_book():
 @book_router.route("/books", methods=["GET"])
 def get_books():
     books = service.get_all_books()
-    print(books)
     return jsonify(books), 200
+
+@book_router.route("/books/<int:book_id>", methods=["GET"])
+def get_book(book_id):
+    book = service.get_book_by_id(book_id)
+    if not book:
+        return jsonify({"error": "Book not found"}), 404
+    return jsonify(book), 200
