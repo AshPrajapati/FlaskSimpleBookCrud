@@ -1,6 +1,9 @@
 from flask import Flask, jsonify
 
+from controllers.book_controller import book_router
+
 app = Flask(__name__)
+app.register_blueprint(blueprint=book_router)
 
 
 @app.route('/')
