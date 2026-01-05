@@ -8,3 +8,6 @@ class BookRepository:
         self.books.append(book)
         self.book_id_counter += 1
         return book
+
+    def find_all(self):
+        return self.books

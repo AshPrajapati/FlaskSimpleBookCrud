@@ -16,3 +16,9 @@ def create_book():
         return jsonify(book), 201
     except ValueError as e:
         return jsonify({"error": str(e)}), 400
+
+@book_router.route("/books", methods=["GET"])
+def get_books():
+    books = service.get_all_books()
+    print(books)
+    return jsonify(books), 200

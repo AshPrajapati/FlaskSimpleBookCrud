@@ -15,3 +15,6 @@ class BookService:
         }
         return self.repository.save(book)
 
+    def get_all_books(self):
+        return self.repository.find_all()
+
